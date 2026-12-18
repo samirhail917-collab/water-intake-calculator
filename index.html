@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water Intake Calculator</title>
+<style>
+body{font-family:system-ui,Arial,sans-serif;background:#eef7fb;color:#123;margin:0;display:grid;place-items:center;min-height:100vh;padding:20px;box-sizing:border-box}
+main{background:#fff;max-width:520px;width:100%;padding:28px;border-radius:18px;box-shadow:0 12px 35px rgba(0,60,90,.15)}
+h1{margin-top:0;color:#0369a1}label{display:block;margin:16px 0 6px;font-weight:650}
+input,select,button{width:100%;padding:12px;border:1px solid #b8d4e2;border-radius:10px;font-size:1rem;box-sizing:border-box}
+button{background:#0284c7;color:#fff;border:0;margin-top:20px;cursor:pointer;font-weight:700}
+#result{background:#e0f2fe;border-radius:12px;padding:16px;margin-top:20px;line-height:1.55}
+small{color:#456}
+</style>
+</head>
+<body>
+<main>
+<h1>💧 Water Intake Calculator</h1>
+<p>Estimate how much water to drink each day, based on your weight and activity.</p>
+<label for="weight">Body weight (kg)</label>
+<input id="weight" type="number" min="20" max="300" value="70">
+<label for="activity">Activity level</label>
+<select id="activity">
+<option value="30">Light — mostly sitting</option>
+<option value="35" selected>Moderate — regular walks</option>
+<option value="40">Active — daily exercise</option>
+<option value="45">Very active — sport or physical work</option>
+</select>
+<label for="heat">Hot weather or illness?</label>
+<select id="heat"><option value="0">No</option><option value="0.5">Yes — add 0.5 litres</option></select>
+<button id="calc" type="button">Calculate</button>
+<div id="result" aria-live="polite"></div>
+<p><small>A general guide only, not medical advice. Drink more when thirsty and follow professional advice where needed.</small></p>
+</main>
+<script>
+const result=document.getElementById('result');
+function calculate(){
+ const weight=Number(document.getElementById('weight').value);
+ if(!weight||weight<20||weight>300){result.textContent='Please enter a weight between 20 and 300 kg.';return;}
+ const litres=weight*Number(document.getElementById('activity').value)/1000+Number(document.getElementById('heat').value);
+ const glasses=Math.round(litres/0.25);
+ result.innerHTML='<strong>About '+litres.toFixed(2)+' litres per day</strong><br>That is roughly '+glasses+' glasses of 250 ml. Spread it through the day rather than drinking it all at once.';
+}
+document.getElementById('calc').addEventListener('click',calculate);
+calculate();
+</script>
+</body>
+</html>
